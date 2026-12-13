@@ -105,6 +105,23 @@
 
   <section id="teacher" class="page">
     <div class="section-head"><div><p class="eyebrow">TEACHER AREA</p><h2>Teacher Dashboard</h2><p class="muted">Resumen local de esta tableta o dispositivo.</p></div></div>
+    <div id="teacherAuthCard" class="card auth-card">
+      <h3>Acceso docente</h3>
+      <p class="muted">Inicia sesión para abrir el panel de English Quest.</p>
+      <form id="teacherLoginForm" class="auth-form">
+        <label for="teacherEmail">Correo electrónico</label>
+        <input id="teacherEmail" type="email" autocomplete="username" required placeholder="docente@ejemplo.com">
+        <label for="teacherPassword">Contraseña</label>
+        <input id="teacherPassword" type="password" autocomplete="current-password" required placeholder="Tu contraseña">
+        <button class="primary" id="teacherLoginBtn" type="submit">Iniciar sesión</button>
+      </form>
+      <div id="teacherSignedIn" class="hidden">
+        <p id="teacherIdentity" class="feedback"></p>
+        <button class="secondary" id="teacherLogoutBtn" type="button">Cerrar sesión</button>
+      </div>
+      <p id="teacherAuthFeedback" class="feedback" role="status" aria-live="polite">Preparando conexión segura…</p>
+    </div>
+    <div id="teacherDashboardContent" class="hidden">
     <div class="stats-grid">
       <div class="stat card"><strong id="statSessions">0</strong><span>Sesiones</span></div>
       <div class="stat card"><strong id="statPoints">0</strong><span>Puntos acumulados</span></div>
@@ -113,9 +130,12 @@
     <div class="card"><div class="section-head"><h3>Resultados recientes</h3><button class="text-btn" id="exportData">Exportar CSV</button></div><div id="recentResults" class="results-list"><p class="muted">Todavía no hay resultados.</p></div></div>
     <div class="card"><h3>Estado de funciones</h3><ul class="feature-list"><li>✓ Exámenes y puntuación automática</li><li>✓ Temporizador y clasificación local</li><li>✓ Listening mediante voz del dispositivo (si está disponible)</li><li>✓ Grabación de speaking (si el navegador lo permite)</li><li>✓ Reading y respuestas de writing</li><li>◷ Sincronización entre dispositivos: próxima fase</li></ul></div>
     <div class="notice warning"><b>Privacidad</b><p>Esta versión guarda datos en el almacenamiento del dispositivo. No introduzcas nombres completos ni información sensible de menores. Exporta los resultados antes de borrar los datos del navegador.</p><button class="text-btn danger" id="clearData">Borrar datos locales</button></div>
+    </div>
   </section>
 </main>
-<footer><span>ENGLISH QUEST · Versión 0.1</span><span>Made for curious minds ✨</span></footer>
+<footer><span>ENGLISH QUEST · Versión 0.2 (en desarrollo)</span><span>Made for curious minds ✨</span></footer>
+<script src="supabase-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="app.js"></script>
 </body>
 </html>

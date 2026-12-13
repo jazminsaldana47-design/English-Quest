@@ -1,5 +1,5 @@
 /* Configuración pública del proyecto Supabase. No coloques aquí contraseñas ni claves secretas. */
 window.EQ_SUPABASE_CONFIG = {
-  url: "PEGA_AQUI_TU_PROJECT_URL",
-  publishableKey: "PEGA_AQUI_TU_PUBLISHABLE_KEY"
+  url: "https://rxkezqokgxrhxwlkyhlh.supabase.co/rest/v1/",
+  publishableKey: "sb_publishable_Nps1jxehsDle6LaeUhCRuQ_n9n67TFO"
 };

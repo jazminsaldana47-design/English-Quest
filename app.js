@@ -12,6 +12,86 @@ let mediaRecorder=null, chunks=[];
 const getStore=()=>JSON.parse(localStorage.getItem("eqData")||'{"sessions":[],"writing":[]}');
 const saveStore=d=>localStorage.setItem("eqData",JSON.stringify(d));
 
+/* Supabase: acceso exclusivo para docentes autenticados. */
+let supabaseClient = null;
+let teacherSession = null;
+
+function updateTeacherAuth(session) {
+  teacherSession = session || null;
+  const signedIn = Boolean(teacherSession?.user);
+  $("#teacherLoginForm")?.classList.toggle("hidden", signedIn);
+  $("#teacherSignedIn")?.classList.toggle("hidden", !signedIn);
+  $("#teacherDashboardContent")?.classList.toggle("hidden", !signedIn);
+  if ($("#teacherIdentity")) {
+    $("#teacherIdentity").textContent = signedIn
+      ? `Sesión iniciada: ${teacherSession.user.email || "Docente"}`
+      : "";
+  }
+  if ($("#teacherAuthFeedback") && signedIn) {
+    $("#teacherAuthFeedback").textContent = "Acceso docente confirmado. La conexión de grupos y partidas se configurará en el siguiente paso.";
+  }
+}
+
+function initTeacherAuth() {
+  const config = window.EQ_SUPABASE_CONFIG;
+  const configured = config &&
+    typeof config.url === "string" && config.url.startsWith("https://") &&
+    typeof config.publishableKey === "string" &&
+    config.publishableKey.startsWith("sb_publishable_");
+
+  if (!window.supabase?.createClient) {
+    $("#teacherAuthFeedback").textContent = "No se pudo cargar la biblioteca de conexión. Comprueba tu conexión a internet.";
+    $("#teacherLoginBtn").disabled = true;
+    return;
+  }
+  if (!configured) {
+    $("#teacherAuthFeedback").textContent = "Falta configurar el Project URL y la Publishable key en supabase-config.js.";
+    $("#teacherLoginBtn").disabled = true;
+    return;
+  }
+
+  supabaseClient = window.supabase.createClient(config.url, config.publishableKey);
+
+  $("#teacherLoginForm").addEventListener("submit", async event => {
+    event.preventDefault();
+    const email = $("#teacherEmail").value.trim();
+    const password = $("#teacherPassword").value;
+    const button = $("#teacherLoginBtn");
+    button.disabled = true;
+    $("#teacherAuthFeedback").textContent = "Verificando acceso…";
+    const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+    button.disabled = false;
+    if (error) {
+      $("#teacherAuthFeedback").textContent = "No se pudo iniciar sesión. Verifica el correo y la contraseña.";
+      return;
+    }
+    updateTeacherAuth(data.session);
+  });
+
+  $("#teacherLogoutBtn").addEventListener("click", async () => {
+    const { error } = await supabaseClient.auth.signOut();
+    if (error) {
+      $("#teacherAuthFeedback").textContent = "No se pudo cerrar la sesión. Inténtalo de nuevo.";
+      return;
+    }
+    updateTeacherAuth(null);
+  });
+
+  supabaseClient.auth.getSession().then(({ data, error }) => {
+    if (error) {
+      $("#teacherAuthFeedback").textContent = "No se pudo recuperar la sesión docente.";
+      return;
+    }
+    updateTeacherAuth(data.session);
+  });
+
+  supabaseClient.auth.onAuthStateChange((_event, session) => {
+    updateTeacherAuth(session);
+  });
+}
+
+initTeacherAuth();
+
 function navigate(page){$$(".page").forEach(p=>p.classList.toggle("active",p.id===page));$$(".tab").forEach(t=>t.classList.toggle("active",t.dataset.page===page));if(page==="teacher")renderDashboard();window.scrollTo({top:0,behavior:"smooth"});}
 $$(".tab").forEach(b=>b.addEventListener("click",()=>navigate(b.dataset.page)));
 $$("[data-goto]").forEach(b=>b.addEventListener("click",()=>{navigate(b.dataset.goto);if(b.dataset.mode)switchSkill(b.dataset.mode)}));

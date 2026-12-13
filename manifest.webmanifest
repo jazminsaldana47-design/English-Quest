@@ -1,0 +1,19 @@
+{
+  "name": "English Quest",
+  "short_name": "English Quest",
+  "description": "Plataforma educativa de inglés para primaria",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6f7fc",
+  "theme_color": "#172554",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

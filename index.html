@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#172554">
+  <meta name="description" content="English Quest: plataforma educativa de inglés para primaria.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>English Quest</title>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="brand-mark">EQ</div><div><strong>ENGLISH QUEST</strong><small>Learn · Play · Speak · Win</small></div></div>
+  <div class="top-actions"><span id="connection" class="pill">Comprobando conexión…</span><button class="ghost" id="installBtn" hidden>Instalar app</button></div>
+</header>
+
+<main>
+  <section class="hero">
+    <div><p class="eyebrow">YOUR ENGLISH CLASSROOM</p><h1>¡Bienvenidos a <span>English Quest!</span></h1>
+    <p>Aprender inglés puede convertirse en una aventura.</p></div>
+    <div class="hero-art" aria-hidden="true">🏆<span>⭐</span></div>
+  </section>
+
+  <nav class="tabs" aria-label="Secciones">
+    <button class="tab active" data-page="home">Inicio</button>
+    <button class="tab" data-page="battle">Battle</button>
+    <button class="tab" data-page="practice">Practice</button>
+    <button class="tab" data-page="teacher">Docente</button>
+  </nav>
+
+  <section id="home" class="page active">
+    <div class="section-head"><div><p class="eyebrow">CHOOSE YOUR MISSION</p><h2>Centro de actividades</h2></div></div>
+    <div class="module-grid">
+      <button class="module-card purple" data-goto="battle"><span class="module-icon">🏆</span><b>Classroom Battle</b><small>Compite por equipos</small></button>
+      <button class="module-card green" data-goto="practice" data-mode="listening"><span class="module-icon">🎧</span><b>Listening Lab</b><small>Escucha y responde</small></button>
+      <button class="module-card orange" data-goto="practice" data-mode="speaking"><span class="module-icon">🎙️</span><b>Speaking Lab</b><small>Habla en inglés</small></button>
+      <button class="module-card blue" data-goto="practice" data-mode="reading"><span class="module-icon">📖</span><b>Reading & Writing</b><small>Lee y escribe</small></button>
+    </div>
+    <div class="notice"><b>💡 Consejo de clase</b><p>Forma cinco equipos. Cada equipo puede compartir una tableta y turnarse para responder.</p></div>
+  </section>
+
+  <section id="battle" class="page">
+    <div class="section-head"><div><p class="eyebrow">TEAM COMPETITION</p><h2>Classroom Battle</h2><p class="muted">Un reto de demostración sobre Farm Animals.</p></div><span class="tag">DEMO</span></div>
+    <div class="setup card">
+      <label for="quizName">Nombre del reto</label><input id="quizName" value="Farm Animals Challenge">
+      <label for="teamCount">Número de equipos</label><select id="teamCount"><option>5</option><option>4</option><option>3</option><option>2</option></select>
+      <div id="teamNames" class="team-fields"></div>
+      <button class="primary" id="startBattle">Comenzar competencia <span>→</span></button>
+    </div>
+    <div id="battlePlay" class="card hidden">
+      <div class="battle-top"><span id="questionCount" class="tag">Pregunta 1</span><span id="timer" class="timer">20</span></div>
+      <div class="progress"><div id="progressBar"></div></div>
+      <p class="eyebrow" id="questionCategory">VOCABULARY</p>
+      <h3 id="questionText">What animal is this?</h3>
+      <div id="questionVisual" class="question-visual">🐄</div>
+      <div id="answerOptions" class="answer-grid"></div>
+      <p id="feedback" class="feedback" aria-live="polite"></p>
+      <div class="battle-controls"><button class="secondary" id="nextQuestion" disabled>Siguiente pregunta →</button></div>
+    </div>
+    <div id="leaderboard" class="card hidden"><h3>🏆 Resultados</h3><div id="leaderRows"></div><button class="primary" id="restartBattle">Jugar de nuevo</button></div>
+  </section>
+
+  <section id="practice" class="page">
+    <div class="section-head"><div><p class="eyebrow">BUILD YOUR SKILLS</p><h2>Practice Zone</h2></div></div>
+    <div class="skill-switch">
+      <button class="skill active" data-skill="listening">🎧 Listening</button>
+      <button class="skill" data-skill="speaking">🎙️ Speaking</button>
+      <button class="skill" data-skill="reading">📖 Reading</button>
+      <button class="skill" data-skill="writing">✏️ Writing</button>
+    </div>
+    <div class="card practice-card">
+      <div id="listeningPanel" class="skill-panel">
+        <span class="tag">LISTENING PRACTICE</span><h3>Listen and choose</h3>
+        <p>Presiona el botón para escuchar la palabra en inglés y después selecciona la respuesta correcta.</p>
+        <div class="listen-word" id="listenPrompt">🐑</div>
+        <button class="primary" id="speakWord">▶ Escuchar palabra</button>
+        <div id="listenOptions" class="answer-grid"></div><p id="listenFeedback" class="feedback"></p>
+      </div>
+      <div id="speakingPanel" class="skill-panel hidden">
+        <span class="tag">SPEAKING PRACTICE</span><h3>Say it in English!</h3>
+        <p id="speakingPrompt">Di en voz alta: <b>“It's a chicken.”</b></p>
+        <div class="mic-circle">🎙️</div>
+        <div class="button-row"><button class="primary" id="recordBtn">● Grabar respuesta</button><button class="secondary" id="stopBtn" disabled>Detener</button></div>
+        <audio id="audioPlayback" controls class="audio hidden"></audio>
+        <p class="muted tiny">La grabación se reproduce en esta tableta. En esta versión no se envía a internet ni se califica automáticamente.</p>
+        <p id="recordStatus" class="feedback" aria-live="polite"></p>
+      </div>
+      <div id="readingPanel" class="skill-panel hidden">
+        <span class="tag">READING PRACTICE</span><h3>Read and understand</h3>
+        <div class="reading-text"><b>At the farm</b><p>Tom visits a farm. He sees a brown horse, two white sheep and a small chicken. The animals are hungry. Tom gives them food.</p></div>
+        <p><b>Question:</b> How many sheep does Tom see?</p>
+        <div class="answer-grid" id="readingOptions"></div><p id="readingFeedback" class="feedback"></p>
+      </div>
+      <div id="writingPanel" class="skill-panel hidden">
+        <span class="tag">WRITING PRACTICE</span><h3>Write a sentence</h3>
+        <p>Write one sentence about your favorite farm animal.</p>
+        <textarea id="writingAnswer" rows="3" placeholder="My favorite farm animal is..."></textarea>
+        <button class="primary" id="saveWriting">Guardar respuesta en esta tableta</button>
+        <p id="writingFeedback" class="feedback"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="teacher" class="page">
+    <div class="section-head"><div><p class="eyebrow">TEACHER AREA</p><h2>Teacher Dashboard</h2><p class="muted">Resumen local de esta tableta o dispositivo.</p></div></div>
+    <div class="stats-grid">
+      <div class="stat card"><strong id="statSessions">0</strong><span>Sesiones</span></div>
+      <div class="stat card"><strong id="statPoints">0</strong><span>Puntos acumulados</span></div>
+      <div class="stat card"><strong id="statWriting">0</strong><span>Textos guardados</span></div>
+    </div>
+    <div class="card"><div class="section-head"><h3>Resultados recientes</h3><button class="text-btn" id="exportData">Exportar CSV</button></div><div id="recentResults" class="results-list"><p class="muted">Todavía no hay resultados.</p></div></div>
+    <div class="card"><h3>Estado de funciones</h3><ul class="feature-list"><li>✓ Exámenes y puntuación automática</li><li>✓ Temporizador y clasificación local</li><li>✓ Listening mediante voz del dispositivo (si está disponible)</li><li>✓ Grabación de speaking (si el navegador lo permite)</li><li>✓ Reading y respuestas de writing</li><li>◷ Sincronización entre dispositivos: próxima fase</li></ul></div>
+    <div class="notice warning"><b>Privacidad</b><p>Esta versión guarda datos en el almacenamiento del dispositivo. No introduzcas nombres completos ni información sensible de menores. Exporta los resultados antes de borrar los datos del navegador.</p><button class="text-btn danger" id="clearData">Borrar datos locales</button></div>
+  </section>
+</main>
+<footer><span>ENGLISH QUEST · Versión 0.1</span><span>Made for curious minds ✨</span></footer>
+<script src="app.js"></script>
+</body>
+</html>
